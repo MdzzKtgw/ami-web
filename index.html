@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Hadiah untuk Ami</title>
+<meta name="claude:search" content="An interactive digital gift page for Ami, in Indonesian. Opening an envelope sets off a bloom of flowers, then retro pop-up windows lead to a pixel-art forest with a record player, photo book, typed letter and a mystery box with a cake. Also has a bouquet and a heart-shaped constellation of photos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Pixelify+Sans:wght@600;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main>
+  <section id="amplop" class="layar on">
+    <button id="buka" aria-label="Buka amplop">
+      <svg viewBox="0 0 320 250" aria-hidden="true">
+        <defs><linearGradient id="k" x2="0" y2="1"><stop stop-color="#ecd6b0"/><stop offset="1" stop-color="#d9bb8a"/></linearGradient>
+        <linearGradient id="k2" x2="0" y2="1"><stop stop-color="#e2c799"/><stop offset="1" stop-color="#f0ddba"/></linearGradient></defs>
+        <ellipse cx="160" cy="238" rx="140" ry="8" fill="#b99b6b" opacity=".3"/>
+        <path d="M10 60H310V230H10Z" fill="#b8955f"/>
+        <g id="kertas"><path d="M34 66H286V216H34Z" fill="#fffaf0" stroke="#dcc8a4"/><path d="M160 150C116 118 136 92 160 112C184 92 204 118 160 150Z" fill="#c2415c"/></g>
+        <path d="M10 60L160 158L10 230ZM310 60L160 158L310 230Z" fill="url(#k)" stroke="#bd9c67"/>
+        <path d="M10 230L150 142Q160 135 170 142L310 230Z" fill="url(#k2)" stroke="#bd9c67"/>
+        <g id="tutup"><path d="M10 60H310L170 164Q160 171 150 164Z" fill="#edd9b4" stroke="#bd9c67"/>
+          <g fill="none" stroke="#6f8a5c" stroke-width="2.4" stroke-linecap="round"><path d="M160 146C160 120 160 100 160 78M160 132C140 122 126 106 118 84M160 132C180 122 194 106 202 84M160 118C150 106 146 94 142 76M160 118C170 106 174 94 178 76"/></g>
+          <g fill="#7d9a68"><ellipse cx="136" cy="112" rx="9" ry="4" transform="rotate(48 136 112)"/><ellipse cx="184" cy="112" rx="9" ry="4" transform="rotate(-48 184 112)"/><ellipse cx="128" cy="96" rx="8" ry="3.5" transform="rotate(20 128 96)"/><ellipse cx="192" cy="96" rx="8" ry="3.5" transform="rotate(-20 192 96)"/></g>
+          <g fill="#d98a9e"><circle cx="160" cy="74" r="8"/><circle cx="142" cy="73" r="6"/><circle cx="178" cy="73" r="6"/></g><g fill="#8d7cc0"><circle cx="117" cy="81" r="6"/><circle cx="203" cy="81" r="6"/></g><g fill="#fff3c9"><circle cx="160" cy="74" r="3"/><circle cx="142" cy="73" r="2"/><circle cx="178" cy="73" r="2"/></g></g>
+        <g id="segel"><circle cx="160" cy="160" r="19" fill="#7a5a96"/><circle cx="160" cy="160" r="14" fill="#9273ae"/><path d="M160 169C147 159 153 151 160 157C167 151 173 159 160 169Z" fill="#e6d8f0"/></g>
+      </svg>
+      <span class="tulis">Ketuk untuk membuka</span>
+    </button>
+  </section>
+  <section id="tanya" class="layar"><div id="jendela"></div></section>
+  <section id="dunia" class="layar">
+    <canvas id="hutan" aria-hidden="true"></canvas><div id="balon" aria-hidden="true"></div>
+    <h1 id="spanduk"></h1>
+    <nav id="benda"></nav>
+  </section>
+  <div id="bunga" role="button" tabindex="0" aria-label="Lanjut" hidden><canvas></canvas><span class="pil">Ketuk untuk lanjut</span></div>
+</main>
+<div id="pemutar"><i class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span id="judul">Ketuk untuk memutar</span>
+  <button data-m="-1" aria-label="Lagu sebelumnya"><svg viewBox="0 0 24 24"><path d="M6 5h3v14H6zM20 5v14L9 12z"/></svg></button>
+  <button data-m="0" class="main" aria-label="Putar atau jeda"><svg viewBox="0 0 24 24"><path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+  <button data-m="1" aria-label="Lagu berikutnya"><svg viewBox="0 0 24 24"><path d="M15 5h3v14h-3zM4 5v14l11-7z"/></svg></button></div>
+<button id="lagi" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C-4 10 5 1 12 8C19 1 28 10 12 21Z"/></svg><span>Masih ada lagi</span></button>
+<div id="panel" role="dialog" aria-modal="true" aria-labelledby="pj" hidden><div class="kertas"><header><h2 id="pj"></h2><button id="tutupPanel" aria-label="Tutup">×</button></header><div id="isi"></div></div></div>
+<div id="hp" role="dialog" aria-modal="true" aria-label="Buket dan bintang" hidden></div>
+<div id="besar" role="dialog" aria-modal="true" aria-label="Foto" hidden><img alt="Foto Ami"></div>
+<audio id="musik" preload="auto"></audio>
+<script src="data.js"></script><script src="gambar.js"></script><script src="app.js"></script>
+</body></html>
