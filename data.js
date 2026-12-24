@@ -45,9 +45,9 @@ const DATA = {
   bintang: ["01.jpg", "03.jpg", "06.jpg", "16.jpg", "17.jpg", "27.jpg", "31.jpg", "36.jpg", "38.jpg", "40.jpg", "46.jpg", "49.jpg", "52.jpg", "55.jpg", "64.jpg", "65.jpg"],
   lagu: [
     ["1-thinking-out-loud.mp3", "Ed Sheeran - Thinking Out Loud", "dari video"],
-    ["2-untuk-ami.mp3", "Untuk Ami", "piano pelan"],
-    ["3-happy-birthday.mp3", "Happy Birthday", "kotak musik"],
-    ["4-piksel-sayang.mp3", "Piksel Sayang", "8-bit"]
+    ["2-perfect.mp3", "Ed Sheeran - Perfect", "romantis"],
+    ["3-all-of-me.mp3", "John Legend - All of Me", "romantis"],
+    ["4-lover.mp3", "Taylor Swift - Lover", "romantis"]
   ],
   bulan: ["Oktober", "November", "Desember"],
   // [file, bulan ke-, lebar/tinggi]

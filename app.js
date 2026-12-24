@@ -75,7 +75,7 @@
   const kue = () => {
     const n = DATA.katasifat.length;
     isi.innerHTML = `<div class="kue2"><div class="lingkar"><img class="f" src="foto/${DATA.fotoUtama}" alt="Foto Ami"><img class="px topi" src="${G.topi}" alt="">${DATA.katasifat.map((s, i) => { const kn = i >= n / 2, r = i % (n / 2); return `<span class="sifat" style="left:${kn ? 130 + (r % 2) * 8 : -30 - (r % 2) * 8}%;top:${8 + r * 22}%">${esc(s)}</span>`; }).join("")}${[[8, -4], [60, -14], [-10, 24], [108, 72], [112, 28], [84, 106]].map(([a, b], i) => `<img class="px bt" src="${G.bintang[i % 5]}" alt="" style="left:${a}%;top:${b}%">`).join("")}<button aria-label="Tiup lilin"><img class="px" src="${G.kue}" alt=""></button></div><p>${esc(T.kaki)}</p><p id="tiup" aria-live="polite" style="font-weight:400">${esc(T.ajak)}</p></div>`;
-    const b = isi.querySelector(".lingkar button"); b.onclick = () => { b.firstChild.src = G.kueMati; $("#tiup").textContent = T.selesai; konfeti(120); if (DATA.acara === "ulangtahun" && lg !== 2) { pasang(2); main(); } };
+    const b = isi.querySelector(".lingkar button"); b.onclick = () => { b.firstChild.src = G.kueMati; $("#tiup").textContent = T.selesai; konfeti(120);  };
   };
   const besar = (f) => { $("#besar img").src = "foto/" + f; $("#besar").hidden = false; }; $("#besar").onclick = () => ($("#besar").hidden = true);
 
