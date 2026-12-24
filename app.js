@@ -44,7 +44,7 @@
   // dunia piksel
   G.hutan($("#hutan")); addEventListener("resize", () => G.hutan($("#hutan")));
   $("#balon").innerHTML = Array.from({ length: 7 }, (_, i) => `<img class="px" src="${G.balon[i % 3]}" alt="" style="left:${4 + i * 14}%;animation-duration:${14 + i * 3 % 11}s;animation-delay:${-i * 3.7}s">`).join("");
-  const benda = [["piringan", "Lagu"], ["kamera", "Foto"], ["surat", "Surat"], ["kotak", "Rahasia"]];
+  const benda = [["piringan", "Lagu"], ["kamera", "Foto"], ["surat", "Surat"], ["kotak", "Rahasia"], ["jam", "Cerita"], ["hati", "Alasan"], ["gulungan", "Janji"]];
   $("#benda").innerHTML = benda.map(([g, n], i) => `<button data-i="${i}" style="animation-delay:${i * .14}s"><img class="px" src="${G[g]}" alt=""><span>${n}</span></button>`).join("");
   const dunia = () => { layar("dunia"); $("#spanduk").innerHTML = T.spanduk.map((s) => `<span>${esc(s)}</span>`).join(""); konfeti(50); const buka = () => { $("#dunia").classList.add("isi"); $("#lagi").hidden = false; }; const id = setTimeout(buka, 4200); $("#spanduk").onclick = () => { clearTimeout(id); buka(); }; };
   $("#benda").onclick = (e) => { const b = e.target.closest("button"); if (b) panel(+b.dataset.i, b); };
@@ -53,7 +53,7 @@
   let asal, ketik; const isi = $("#isi");
   const tutup = () => { clearInterval(ketik); $("#panel").hidden = true; asal?.focus(); };
   $("#tutupPanel").onclick = tutup; $("#panel").onclick = (e) => { if (e.target.id === "panel") tutup(); };
-  const panel = (i, b) => { asal = b; clearInterval(ketik); $("#pj").textContent = ["Lagu buat kamu", T.buku, "Sepucuk surat", "Permohonan kecil"][i]; [lagu, buku, surat, kue][i](); $("#panel").hidden = false; isi.scrollTop = 0; $("#tutupPanel").focus(); };
+  const panel = (i, b) => { asal = b; clearInterval(ketik); $("#pj").textContent = ["Lagu buat kamu", T.buku, "Sepucuk surat", "Permohonan kecil", "Cerita kita", "Alasan aku sayang kamu", "Janji kecil"][i]; [lagu, buku, surat, kue, cerita, alasan, janji][i](); $("#panel").hidden = false; isi.scrollTop = 0; $("#tutupPanel").focus(); };
   const lagu = () => {
     isi.innerHTML = `<div class="lagu"><div class="daftar"><div><img src="foto/${DATA.fotoUtama}" alt="Foto Ami"><span><h3>Lagu buat kamu</h3><p>dari ${esc(DATA.pengirim)}, ${DATA.lagu.length} lagu</p></span></div>${DATA.lagu.map(([, j], i) => `<button><span>${esc(j)}</span><img class="sampul" src="musik/sampul-${i + 1}.jpg" alt=""></button>`).join("")}</div><img class="px piring" src="${G.piringan}" alt="Piringan hitam"></div>`;
     isi.querySelectorAll(".daftar button").forEach((b, i) => (b.onclick = () => { if (i === lg && !au.paused) au.pause(); else { if (i !== lg) pasang(i); main(); } })); segar();
@@ -77,6 +77,21 @@
     isi.innerHTML = `<div class="kue2"><div class="lingkar"><img class="f" src="foto/${DATA.fotoUtama}" alt="Foto Ami"><img class="px topi" src="${G.topi}" alt="">${DATA.katasifat.map((s, i) => { const kn = i >= n / 2, r = i % (n / 2); return `<span class="sifat" style="left:${kn ? 130 + (r % 2) * 8 : -30 - (r % 2) * 8}%;top:${8 + r * 22}%">${esc(s)}</span>`; }).join("")}${[[8, -4], [60, -14], [-10, 24], [108, 72], [112, 28], [84, 106]].map(([a, b], i) => `<img class="px bt" src="${G.bintang[i % 5]}" alt="" style="left:${a}%;top:${b}%">`).join("")}<button aria-label="Tiup lilin"><img class="px" src="${G.kue}" alt=""></button></div><p>${esc(T.kaki)}</p><p id="tiup" aria-live="polite" style="font-weight:400">${esc(T.ajak)}</p></div>`;
     const b = isi.querySelector(".lingkar button"); b.onclick = () => { b.firstChild.src = G.kueMati; $("#tiup").textContent = T.selesai; konfeti(120);  };
   };
+
+  const cerita = () => {
+    isi.innerHTML = `<div class="cerita">${DATA.cerita.map(([bab, judul, teks], i) => `<article style="animation-delay:${i * .12}s"><span class="bab">${esc(bab)}</span><h3>${esc(judul)}</h3><p>${esc(teks)}</p></article>`).join("")}</div>`;
+  };
+  const alasan = () => {
+    const n = DATA.alasan.length;
+    isi.innerHTML = `<div class="alasan"><button class="kartu" aria-live="polite"><span class="n">1 / ${n}</span><p>${esc(DATA.alasan[0])}</p></button><p class="petunjuk">ketuk kartunya buat lihat alasan berikutnya</p></div>`;
+    const k = isi.querySelector(".kartu"), t = k.querySelector("p"), c = k.querySelector(".n");
+    let i = 0;
+    k.onclick = () => { i = (i + 1) % n; t.textContent = DATA.alasan[i]; c.textContent = `${i + 1} / ${n}`; k.classList.remove("ganti"); void k.offsetWidth; k.classList.add("ganti"); };
+  };
+  const janji = () => {
+    isi.innerHTML = `<div class="janji"><div class="lembar"><h3>Perjanjian kecil</h3><p class="sub">antara aku dan ${esc(DATA.penerima)}</p><ol>${DATA.janji.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p class="ttd">— ${esc(DATA.pengirim)}</p><i class="segel" aria-hidden="true">♥</i></div></div>`;
+  };
+
   const besar = (f) => { $("#besar img").src = "foto/" + f; $("#besar").hidden = false; }; $("#besar").onclick = () => ($("#besar").hidden = true);
 
   // buket dan bintang

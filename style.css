@@ -64,3 +64,31 @@ main,.layar{position:absolute;inset:0;overflow:hidden}
 .cf{position:fixed;z-index:50;top:-20px;width:10px;height:14px;pointer-events:none;animation:cf 3s linear forwards}@keyframes cf{to{transform:translate(var(--x),110vh) rotate(900deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}#balon{display:none}}
 @media(max-width:700px){.lingkar{width:35vw;margin:30px 0}.lingkar button{bottom:-34%}.bt{width:13px}}
+
+/* ===== menu tambahan: cerita, alasan, janji ===== */
+#benda{grid-template-columns:repeat(4,auto)}
+@media (max-width:560px){#benda{grid-template-columns:repeat(3,auto);gap:18px 14px}#benda img{width:92px;height:92px}#benda span{font-size:15px}}
+.cerita{min-height:100%;padding:26px 22px 26px 54px;position:relative}
+.cerita:before{content:"";position:absolute;left:28px;top:26px;bottom:26px;width:3px;background:linear-gradient(#e58aa4,#b6546d)}
+.cerita article{position:relative;margin:0 0 22px;padding:14px 18px;background:#fffdf7;border:2px solid #e2cfae;border-radius:10px;box-shadow:3px 3px 0 #0000001a;animation:masuk .5s ease both}
+.cerita article:after{content:"";position:absolute;left:-34px;top:22px;width:14px;height:14px;border-radius:50%;background:#c2415c;border:3px solid var(--krem)}
+.cerita .bab{display:inline-block;font:700 12px "Pixelify Sans",monospace;letter-spacing:.12em;text-transform:uppercase;color:#b6546d;background:#fde8ee;border:1px solid #f0b7c6;border-radius:99px;padding:1px 9px}
+.cerita h3{margin:8px 0 6px;font-size:20px;color:#5a2028}
+.cerita p{margin:0;font-size:15px;line-height:1.5}
+@keyframes masuk{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.alasan{min-height:100%;display:grid;place-items:center;gap:16px;padding:26px}
+.alasan .kartu{width:min(520px,100%);min-height:330px;display:grid;align-content:center;justify-items:center;gap:18px;padding:34px 26px;text-align:center;background:#fffdf7;border:3px solid #e0c9a4;border-radius:18px;box-shadow:6px 6px 0 #00000014;cursor:pointer}
+.alasan .kartu:hover{border-color:#e58aa4}
+.alasan .kartu.ganti{animation:ganti .35s ease}
+@keyframes ganti{from{opacity:.2;scale:.97}to{opacity:1;scale:1}}
+.alasan .n{font:700 12px "Pixelify Sans",monospace;letter-spacing:.1em;color:#b6546d}
+.alasan .kartu p{margin:0;font-size:clamp(20px,3.4vw,28px);line-height:1.35;color:#5a2028;font-weight:700}
+.alasan .petunjuk{margin:0;font-size:13px;color:#7a6558}
+.janji{min-height:100%;display:grid;place-items:center;padding:22px}
+.janji .lembar{position:relative;width:min(560px,100%);padding:30px 32px 44px;background:#fffdf6;border:2px solid #e0c9a4;border-radius:10px;box-shadow:6px 6px 0 #00000014}
+.janji h3{margin:0;font:700 26px "Pixelify Sans",monospace;color:#5a2028;letter-spacing:.02em}
+.janji .sub{margin:2px 0 18px;font-size:13px;color:#8a7565;text-transform:uppercase;letter-spacing:.14em}
+.janji ol{margin:0;padding-left:22px}
+.janji li{margin:0 0 12px;font-size:16px;line-height:1.5}
+.janji .ttd{margin:22px 0 0;text-align:right;font:700 22px "Dancing Script",cursive;color:#5a2028}
+.janji .segel{position:absolute;right:26px;bottom:18px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(#e8405f,#a3142f);color:#ffd9df;font-style:normal;font-size:20px;box-shadow:0 3px 0 #00000022}

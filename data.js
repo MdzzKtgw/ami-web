@@ -38,6 +38,39 @@ const DATA = {
     ]
   },
 
+
+  // ===== menu tambahan =====
+  cerita: [
+    ["bab 1", "Pertama ketemu", "Belum ada yang spesial, cuma obrolan biasa. Tapi pulangnya aku inget terus."],
+    ["bab 2", "Mulai sering ngobrol", "Dari “udah makan?” sampai cerita yang nggak penting. Semuanya jadi penting."],
+    ["bab 3", "Ketawa di hal yang sama", "Kita ketawa di hal yang sama, dan aku sadar aku nyaman sama kamu."],
+    ["bab 4", "Hari ini", "Dan sekarang aku bikin tempat kecil ini. Isinya semua tentang kamu."]
+  ],
+  alasan: [
+    "Senyummu yang bikin hariku enteng",
+    "Cara kamu ketawa",
+    "Suaramu waktu cerita hal yang kamu suka",
+    "Muka cemberutmu yang katanya nggak marah",
+    "Cara kamu peduli ke orang lain",
+    "Kamu kuat, lebih dari yang kamu kira",
+    "Matamu waktu cerita",
+    "Sabarmu sama aku",
+    "Kamu selalu jadi tempat pulang",
+    "Cara kamu ngambek, lucu",
+    "Kamu dengerin ceritaku yang berulang",
+    "Cara kamu nyemangatin aku",
+    "Kamu bikin hal biasa jadi seru",
+    "Dan semua hal yang belum sempet aku bilang"
+  ],
+  janji: [
+    "Aku bakal dengerin ceritamu, walau udah pernah kamu ceritain.",
+    "Aku bakal ada di hari-hari kamu yang berat, bukan cuma yang seru.",
+    "Aku bakal inget hal-hal kecil yang kamu suka.",
+    "Aku bakal minta maaf kalau salah — beneran, bukan biar cepet kelar.",
+    "Aku bakal jaga kamu, sejauh yang aku bisa.",
+    "Dan aku bakal tetep milih kamu, hari ini dan setelahnya."
+  ],
+
   katasifat: ["manis", "lucu", "kuat", "baik", "cantik", "hangat", "ajaib", "punyaku"],
   buket: ["Senyummu", "Caramu ketawa", "Muka cemberutmu", "Matamu", "Suaramu", "Sabarmu", "Semua tentang kamu"],
   fotoUtama: "32.jpg",
