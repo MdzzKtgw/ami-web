@@ -30,9 +30,9 @@ main,.layar{position:absolute;inset:0;overflow:hidden}
 #spanduk span:nth-child(1){background:#fdeea0;color:#ff4f9a;rotate:-4deg;translate:-12% 0}#spanduk span:nth-child(2){background:#c9acf5;color:#ffd23f;rotate:3deg;translate:4% 0;animation-delay:.35s}#spanduk span:nth-child(3){background:#ffb3d2;color:#5bb8f5;rotate:-3deg;translate:-5% 0;animation-delay:.7s}
 @keyframes jatuh{from{transform:translateY(-60vh) rotate(20deg)}}
 .isi #spanduk{opacity:0;transform:scale(.8);visibility:hidden}
-#benda{display:none;gap:clamp(12px,2.6vw,40px);grid-template-columns:repeat(4,auto);z-index:1;margin-bottom:92px}.isi #benda{display:grid}
+#benda{display:none;gap:clamp(12px,2.6vw,40px);grid-template-columns:repeat(4,auto);z-index:1;margin-bottom:58px}.isi #benda{display:grid}
 #benda button{display:grid;justify-items:center;gap:10px;animation:jatuh .6s cubic-bezier(.3,1.4,.5,1) backwards;transition:translate .2s}#benda button:hover{translate:0 -10px}
-#benda img{width:clamp(96px,12.4vw,150px);height:clamp(96px,12.4vw,150px);object-fit:contain}#benda span{background:#fffaf0;border:3px solid #1f1430;padding:2px 12px;font:600 19px "Pixelify Sans",monospace}
+#benda img{width:clamp(88px,11.4vw,142px);height:clamp(88px,11.4vw,142px);object-fit:contain}#benda span{background:#fffaf0;border:3px solid #1f1430;padding:2px 12px;font:600 19px "Pixelify Sans",monospace}
 @media(max-width:700px){#benda{grid-template-columns:1fr 1fr;gap:30px 34px}#benda img{width:120px;height:120px}}
 #pemutar{position:fixed;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:#3b2b35d9;color:#fff;border-radius:99px;padding:3px 8px 3px 16px;z-index:30;font-size:13px;max-width:94vw}
 #judul{width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pemutar button{width:44px;height:44px;display:grid;place-items:center}#pemutar svg{width:18px;fill:#fff}#pemutar .main::before{content:"";position:absolute;width:32px;height:32px;border-radius:50%;background:#fff}#pemutar .main svg{fill:#3b2b35;position:relative}
