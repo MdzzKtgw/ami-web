@@ -44,10 +44,10 @@ const DATA = {
   // foto untuk bintang kenangan
   bintang: ["01.jpg", "03.jpg", "06.jpg", "16.jpg", "17.jpg", "27.jpg", "31.jpg", "36.jpg", "38.jpg", "40.jpg", "46.jpg", "49.jpg", "52.jpg", "55.jpg", "64.jpg", "65.jpg"],
   lagu: [
-    ["1-thinking-out-loud.mp3", "Ed Sheeran - Thinking Out Loud", "dari video"],
-    ["2-perfect.mp3", "Ed Sheeran - Perfect", "romantis"],
-    ["3-all-of-me.mp3", "John Legend - All of Me", "romantis"],
-    ["4-lover.mp3", "Taylor Swift - Lover", "romantis"]
+    ["1-thinking-out-loud.mp3", "Ed Sheeran - Thinking Out Loud", ""],
+    ["2-perfect.mp3", "Ed Sheeran - Perfect", ""],
+    ["3-all-of-me.mp3", "John Legend - All of Me", ""],
+    ["4-lover.mp3", "Taylor Swift - Lover", ""]
   ],
   bulan: ["Oktober", "November", "Desember"],
   // [file, bulan ke-, lebar/tinggi]

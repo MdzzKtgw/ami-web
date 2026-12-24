@@ -55,7 +55,7 @@
   $("#tutupPanel").onclick = tutup; $("#panel").onclick = (e) => { if (e.target.id === "panel") tutup(); };
   const panel = (i, b) => { asal = b; clearInterval(ketik); $("#pj").textContent = ["Lagu buat kamu", T.buku, "Sepucuk surat", "Permohonan kecil"][i]; [lagu, buku, surat, kue][i](); $("#panel").hidden = false; isi.scrollTop = 0; $("#tutupPanel").focus(); };
   const lagu = () => {
-    isi.innerHTML = `<div class="lagu"><div class="daftar"><div><img src="foto/${DATA.fotoUtama}" alt="Foto Ami"><span><h3>Lagu buat kamu</h3><p>dari ${esc(DATA.pengirim)}, ${DATA.lagu.length} lagu</p></span></div>${DATA.lagu.map(([, j, k]) => `<button><span>${esc(j)}</span><small>${esc(k)}</small></button>`).join("")}</div><img class="px piring" src="${G.piringan}" alt="Piringan hitam"></div>`;
+    isi.innerHTML = `<div class="lagu"><div class="daftar"><div><img src="foto/${DATA.fotoUtama}" alt="Foto Ami"><span><h3>Lagu buat kamu</h3><p>dari ${esc(DATA.pengirim)}, ${DATA.lagu.length} lagu</p></span></div>${DATA.lagu.map(([, j], i) => `<button><span>${esc(j)}</span><img class="sampul" src="musik/sampul-${i + 1}.jpg" alt=""></button>`).join("")}</div><img class="px piring" src="${G.piringan}" alt="Piringan hitam"></div>`;
     isi.querySelectorAll(".daftar button").forEach((b, i) => (b.onclick = () => { if (i === lg && !au.paused) au.pause(); else { if (i !== lg) pasang(i); main(); } })); segar();
   };
   const buku = () => {
