@@ -77,7 +77,7 @@ main,.layar{position:absolute;inset:0;overflow:hidden}
 .cerita p{margin:0;font-size:15px;line-height:1.5}
 @keyframes masuk{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 .alasan{min-height:100%;display:grid;place-items:center;gap:16px;padding:26px 26px 48px}
-.alasan .kartu{width:min(520px,100%);min-height:330px;display:grid;align-content:center;justify-items:center;gap:18px;padding:34px 26px;text-align:center;background:#fffdf7;border:3px solid #e0c9a4;border-radius:18px;box-shadow:6px 6px 0 #00000014;cursor:pointer}
+.alasan .kartu{width:min(520px,100%);display:grid;align-content:center;justify-items:center;gap:18px;padding:34px 26px;text-align:center;background:#fffdf7;border:3px solid #e0c9a4;border-radius:18px;box-shadow:6px 6px 0 #00000014;cursor:pointer}
 .alasan .kartu:hover{border-color:#e58aa4}
 .alasan .kartu.ganti{animation:ganti .35s ease}
 @keyframes ganti{from{opacity:.2;scale:.97}to{opacity:1;scale:1}}
@@ -92,3 +92,6 @@ main,.layar{position:absolute;inset:0;overflow:hidden}
 .janji li{margin:0 0 12px;font-size:16px;line-height:1.5}
 .janji .ttd{margin:22px 0 0;text-align:right;font:700 22px "Dancing Script",cursive;color:#5a2028}
 .janji .segel{position:absolute;right:26px;bottom:18px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(#e8405f,#a3142f);color:#ffd9df;font-style:normal;font-size:20px;box-shadow:0 3px 0 #00000022}
+
+body.buka #lagi{opacity:0;pointer-events:none;transform:translateY(8px)}
+#lagi{transition:opacity .25s ease,transform .25s ease}

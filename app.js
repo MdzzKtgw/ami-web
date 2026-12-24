@@ -51,9 +51,9 @@
 
   // panel
   let asal, ketik; const isi = $("#isi");
-  const tutup = () => { clearInterval(ketik); $("#panel").hidden = true; asal?.focus(); };
+  const tutup = () => { clearInterval(ketik); $("#panel").hidden = true; document.body.classList.remove("buka"); asal?.focus(); };
   $("#tutupPanel").onclick = tutup; $("#panel").onclick = (e) => { if (e.target.id === "panel") tutup(); };
-  const panel = (i, b) => { asal = b; clearInterval(ketik); $("#pj").textContent = ["Lagu buat kamu", T.buku, "Sepucuk surat", "Permohonan kecil", "Cerita kita", "Alasan aku sayang kamu", "Janji kecil"][i]; [lagu, buku, surat, kue, cerita, alasan, janji][i](); $("#panel").hidden = false; isi.scrollTop = 0; $("#tutupPanel").focus(); };
+  const panel = (i, b) => { asal = b; clearInterval(ketik); $("#pj").textContent = ["Lagu buat kamu", T.buku, "Sepucuk surat", "Permohonan kecil", "Cerita kita", "Alasan aku sayang kamu", "Janji aku"][i]; [lagu, buku, surat, kue, cerita, alasan, janji][i](); $("#panel").hidden = false; document.body.classList.add("buka"); isi.scrollTop = 0; $("#tutupPanel").focus(); };
   const lagu = () => {
     isi.innerHTML = `<div class="lagu"><div class="daftar"><div><img src="foto/${DATA.fotoUtama}" alt="Foto Ami"><span><h3>Lagu buat kamu</h3><p>dari ${esc(DATA.pengirim)}, ${DATA.lagu.length} lagu</p></span></div>${DATA.lagu.map(([, j], i) => `<button><span>${esc(j)}</span><img class="sampul" src="musik/sampul-${i + 1}.jpg" alt=""></button>`).join("")}</div><img class="px piring" src="${G.piringan}" alt="Piringan hitam"></div>`;
     isi.querySelectorAll(".daftar button").forEach((b, i) => (b.onclick = () => { if (i === lg && !au.paused) au.pause(); else { if (i !== lg) pasang(i); main(); } })); segar();
@@ -83,7 +83,7 @@
   };
   const alasan = () => {
     const n = DATA.alasan.length;
-    isi.innerHTML = `<div class="alasan"><button class="kartu" aria-live="polite"><span class="n">1 / ${n}</span><p>${esc(DATA.alasan[0])}</p></button><p class="petunjuk">ketuk kartunya buat lihat alasan berikutnya</p></div>`;
+    isi.innerHTML = `<div class="alasan"><button class="kartu" aria-live="polite"><p>${esc(DATA.alasan[0])}</p><span class="n">1 / ${n}</span></button><p class="petunjuk">ketuk kartunya buat lihat alasan berikutnya</p></div>`;
     const k = isi.querySelector(".kartu"), t = k.querySelector("p"), c = k.querySelector(".n");
     let i = 0;
     k.onclick = () => { i = (i + 1) % n; t.textContent = DATA.alasan[i]; c.textContent = `${i + 1} / ${n}`; k.classList.remove("ganti"); void k.offsetWidth; k.classList.add("ganti"); };
